@@ -2,7 +2,7 @@
   "name": "Kasgeld",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/webapp",
-  "postCreateCommand": "cd webapp && npm ci",
+  "postCreateCommand": "bash /workspaces/${localWorkspaceFolderBasename}/.devcontainer/install-dependencies.sh",
   "forwardPorts": [3000],
   "portsAttributes": {
     "3000": {
@@ -10,13 +10,66 @@
       "onAutoForward": "openPreview"
     }
   },
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {},
+    "ghcr.io/devcontainers/features/common-utils:2": {}
+  },
   "customizations": {
     "vscode": {
       "extensions": [
+        //============ COMMON
         "dbaeumer.vscode-eslint"
+        ,"esbenp.prettier-vscode"
+        ,"anseki.vscode-color"
+        ,"github.vscode-github-actions"
+        ,"github.vscode-pull-request-github"
+        ,"yzhang.markdown-all-in-one"
+        ,"formulahendry.code-runner"
+        ,"redhat.fabric8-analytics"
+        ,"streetsidesoftware.code-spell-checker"
+        //====== databases / Storage
+        ,"ms-azuretools.vscode-cosmosdb"
+        // ,"mongodb.mongodb-vscode"
+        // ,"azurite.azurite"
+        //======  Azure
+        // ,"ms-azuretools.vscode-azurefunctions"
+        ,"ms-azuretools.azure-dev"
+        ,"ms-azuretools.vscode-azureresourcegroups"
+        //======  GCP
+        ,"googlecloudtools.cloudcode"
+        //===========  WEBDEV
+        ,"ms-vscode.vscode-typescript-next"
+        // ,"typescriptteam.native-preview"  // For React Native TS7
+        ,"msjsdiag.vscode-react-native"
+        ,"bradlc.vscode-tailwindcss"
+        //====== Testing
+        ,"ms-playwright.playwright"
+        ,"vscjava.vscode-java-test"
+        //====== For Android Deployments
+        // ,"vscjava.vscode-gradle"
+        // ,"vscjava.vscode-maven"
+        // ,"vscjava.vscode-java-dependency"
+        // ,"vscjava.vscode-java-pack"
+        // ,"vscjava.vscode-java-debug"
+        //===========  APP DEV
+        // ,"4ops.terraform"
+        // ,"hashicorp.terraform"
+        // ,"rogalmic.bash-debug"
+        // ,"formulahendry.code-runner"
+        // ,"golang.go"
+        // ,"keesschollaart.vscode-home-assistant"
+        // ,"ms-python.isort"
+        // ,"ms-python.vscode-pylance"
+        // ,"ms-python.python"
+        // ,"ms-python.debugpy"
+        // ,"ms-python.vscode-python-envs"
+        // ,"dotjoshjohnson.xml"
+        // ,"redhat.vscode-yaml"
+
       ],
       "settings": {
         "terminal.integrated.cwd": "${workspaceFolder}",
+        "git.autofetch": true,
         "eslint.workingDirectories": [
           "/workspaces/${localWorkspaceFolderBasename}/webapp"
         ]
