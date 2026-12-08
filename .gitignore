@@ -1,3 +1,4 @@
 .vercel
 kasgeld.code-workspace
 webapp/copilot-instructions.md
+.env*
